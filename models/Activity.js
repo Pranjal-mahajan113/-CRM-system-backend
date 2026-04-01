@@ -15,7 +15,7 @@ const activitySchema = new mongoose.Schema(
     role: {
       type: String,
       enum: ["admin", "employee"],
-      default:null,
+      required:true,
     },
 
     leadId: {
