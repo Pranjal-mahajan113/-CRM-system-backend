@@ -3,6 +3,10 @@ const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const { seedAdmin } = require("./controllers/adminController");
+const authRoutes = require("./routes/authRoutes");
+const employeeRoutes = require("./routes/employeeRoutes");
+const leadRoutes = require("./routes/leadRoutes");
+const { autoCloseLeads } = require("./controllers/leadController");
 
 const app = express();
 
@@ -15,8 +19,13 @@ connectDB();
 // Seed Admin
 seedAdmin();
 
-const employeeRoutes = require("./routes/employeeRoutes");
+// Routes
+app.use("/api/auth", authRoutes);
 app.use("/api/employees", employeeRoutes);
+app.use("/api/leads", leadRoutes);
+
+// Auto close - har 1 minute
+setInterval(autoCloseLeads, 60 * 1000);
 
 app.get("/", (req, res) => {
   res.json({ message: "CRM API Running 🚀" });

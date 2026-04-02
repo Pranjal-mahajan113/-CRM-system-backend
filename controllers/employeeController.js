@@ -2,6 +2,7 @@ const Employee = require("../models/Employee");
 const bcrypt = require("bcryptjs");
 const Activity = require("../models/Activity");
 const Lead = require("../models/Lead");
+const Admin = require("../models/Admin");
 
 // ✅ Get All Employees
 exports.getEmployees = async (req, res) => {
@@ -51,11 +52,13 @@ exports.createEmployee = async (req, res) => {
       location,
       language,
     });
+    // ✅ Admin ka ID lo
+    const admin = await Admin.findOne();
 
     // Activity save karo
     await Activity.create({
       message: `New employee ${firstName} ${lastName} created`,
-      userId: employee._id,
+      userId: admin._id,
       role: "admin",
     });
 
@@ -72,7 +75,7 @@ exports.updateEmployee = async (req, res) => {
     const { id } = req.params;
     const updated = await Employee.findByIdAndUpdate(id, req.body, {
       new: true,
-    });
+    }).select("-password");
     if (!updated) {
       return res.status(404).json({ message: "Employee not found" });
     }
