@@ -1,7 +1,6 @@
 const Admin = require("../models/Admin");
 const bcrypt = require("bcryptjs");
 
-// Admin seed - ek baar chalega
 const seedAdmin = async () => {
   try {
     const existing = await Admin.findOne({ email: "admin@crm.com" });
@@ -10,7 +9,7 @@ const seedAdmin = async () => {
       await Admin.create({
         firstName: "Super",
         lastName: "Admin",
-        email: "admin@crm.com",
+        email: "admin@gmail.com",
         password: hashed,
       });
       console.log("✅ Admin seeded!");
@@ -20,4 +19,38 @@ const seedAdmin = async () => {
   }
 };
 
-module.exports = { seedAdmin };
+// Get Admin
+const getAdmin = async (req, res) => {
+  try {
+    const admin = await Admin.findOne().select("-password");
+    res.json(admin);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// Update Admin
+const updateAdmin = async (req, res) => {
+  try {
+    const { firstName, lastName, password, confirmPassword } = req.body;
+    const admin = await Admin.findOne();
+
+    if (firstName) admin.firstName = firstName;
+    if (lastName) admin.lastName = lastName;
+
+    if (password && confirmPassword) {
+      if (password !== confirmPassword) {
+        return res.status(400).json({ message: "Passwords do not match!" });
+      }
+      admin.password = await bcrypt.hash(password, 10);
+    }
+
+    await admin.save();
+    const { password: pwd, ...adminData } = admin.toObject();
+    res.json(adminData);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { seedAdmin,getAdmin,updateAdmin };

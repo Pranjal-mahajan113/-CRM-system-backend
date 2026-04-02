@@ -7,6 +7,9 @@ const authRoutes = require("./routes/authRoutes");
 const employeeRoutes = require("./routes/employeeRoutes");
 const leadRoutes = require("./routes/leadRoutes");
 const { autoCloseLeads } = require("./controllers/leadController");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const adminRoutes = require("./routes/adminRoutes")
+
 
 const app = express();
 
@@ -23,6 +26,8 @@ seedAdmin();
 app.use("/api/auth", authRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/leads", leadRoutes);
+app.use("/api/dashboard",dashboardRoutes)
+app.use("/api/settings",adminRoutes)
 
 // Auto close - har 1 minute
 setInterval(autoCloseLeads, 60 * 1000);
