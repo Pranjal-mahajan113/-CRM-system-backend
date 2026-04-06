@@ -19,8 +19,26 @@ exports.getEmployees = async (req, res) => {
       .skip(skip)
       .limit(limit);
 
+    // ✅ Leads count
+    const employeesWithStats = await Promise.all(
+      employees.map(async (emp) => {
+        const assignedLeads = await Lead.countDocuments({
+          assignedTo: emp._id,
+        });
+        const closedLeads = await Lead.countDocuments({
+          assignedTo: emp._id,
+          status: "closed",
+        });
+        return {
+          ...emp.toObject(),
+          assignedLeads,
+          closedLeads,
+        };
+      }),
+    );
+
     res.json({
-      employees,
+      employees:employeesWithStats,
       totalPages: Math.ceil(total / limit),
       currentPage: page,
       total,

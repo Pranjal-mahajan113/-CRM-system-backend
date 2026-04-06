@@ -3,12 +3,12 @@ const bcrypt = require("bcryptjs");
 
 const seedAdmin = async () => {
   try {
-    const existing = await Admin.findOne({ email: "admin@crm.com" });
+    const existing = await Admin.findOne({ email: "admin@gmail.com" });
     if (!existing) {
       const hashed = await bcrypt.hash("admin123", 10);
       await Admin.create({
-        firstName: "Super",
-        lastName: "Admin",
+        firstName: "test",
+        lastName: "admin",
         email: "admin@gmail.com",
         password: hashed,
       });
