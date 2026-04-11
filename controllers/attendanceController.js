@@ -82,6 +82,18 @@ exports.breakEnd = async (req, res) => {
     const { employeeId } = req.body;
     const employee = await Employee.findById(employeeId);
 
+    // employee.breakEnd = new Date();
+    // employee.isOnBreak = false;
+    // await employee.save();
+
+    const breakRecord = {
+      breakStart: employee.breakStart,
+      breakEnd: new Date(),
+      date: new Date(),
+    };
+
+    // ✅ History mein save karo
+    employee.breakHistory.push(breakRecord);
     employee.breakEnd = new Date();
     employee.isOnBreak = false;
     await employee.save();
@@ -106,14 +118,17 @@ exports.getEmployee = async (req, res) => {
 // ✅ Midnight Reset - Cron Job
 exports.resetAttendance = async () => {
   try {
-    await Employee.updateMany({}, {
-      isCheckedIn: false,
-      checkInTime: null,
-      checkOutTime: null,
-      isOnBreak: false,
-      breakStart: null,
-      breakEnd: null,
-    });
+    await Employee.updateMany(
+      {},
+      {
+        isCheckedIn: false,
+        checkInTime: null,
+        checkOutTime: null,
+        isOnBreak: false,
+        breakStart: null,
+        breakEnd: null,
+      },
+    );
     console.log("✅ Attendance reset!");
   } catch (err) {
     console.log("Reset error:", err.message);

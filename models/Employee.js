@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { breakStart, breakEnd } = require("../controllers/attendanceController");
 
 const employeeSchema = new mongoose.Schema(
   {
@@ -75,8 +76,15 @@ const employeeSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    breakHistory: [
+      {
+        breakStart: { type: Date },
+        breakEnd: { type: Date },
+        date: { type: Date },
+      },
+    ],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Employee", employeeSchema);
