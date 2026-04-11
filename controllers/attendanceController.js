@@ -36,6 +36,9 @@ exports.checkOut = async (req, res) => {
     if (!employee.isCheckedIn) {
       return res.status(400).json({ message: "Not checked in!" });
     }
+    if (employee.isOnBreak) {
+      return res.status(400).json({ message: "End break first!" });
+    }
 
     employee.checkOutTime = new Date();
     employee.isCheckedIn = false;
@@ -65,6 +68,9 @@ exports.breakStart = async (req, res) => {
     if (employee.isOnBreak) {
       return res.status(400).json({ message: "Already on break!" });
     }
+    if (employee.breakEnd) {
+      return res.status(400).json({ message: "Break already taken today!" });
+    }
 
     employee.breakStart = new Date();
     employee.isOnBreak = true;
@@ -81,6 +87,9 @@ exports.breakEnd = async (req, res) => {
   try {
     const { employeeId } = req.body;
     const employee = await Employee.findById(employeeId);
+    if (!employee.isOnBreak) {
+      return res.status(400).json({ message: "No active break!" });
+    }
 
     // employee.breakEnd = new Date();
     // employee.isOnBreak = false;

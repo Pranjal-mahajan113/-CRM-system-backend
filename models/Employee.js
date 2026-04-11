@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const { breakStart, breakEnd } = require("../controllers/attendanceController");
 
 const employeeSchema = new mongoose.Schema(
   {

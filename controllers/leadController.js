@@ -72,6 +72,14 @@ exports.createLead = async (req, res) => {
       role: "admin",
       leadId: lead._id,
     });
+    if (assignedEmployee) {
+      await Activity.create({
+        message: `You were assigned to new lead -${name}`,
+        userId: assignedEmployee._id,
+        role: "employee",
+        leadId: lead._id,
+      });
+    }
 
     res.status(201).json(lead);
   } catch (err) {
@@ -137,6 +145,15 @@ exports.uploadCSV = async (req, res) => {
             role: "admin",
             leadId: lead._id,
           });
+
+          if (assignedEmployee) {
+            await Activity.create({
+              message: `You were assigned to new lead -${name}`,
+              userId: assignedEmployee._id,
+              role: "employee",
+              leadId: lead._id,
+            });
+          }
 
           return lead;
         }),
@@ -220,15 +237,25 @@ exports.updateLead = async (req, res) => {
     if (scheduledDate) lead.scheduledDate = scheduledDate;
 
     await lead.save();
-
-    // Activity save karo
+    // ✅ Activity - Status ke hisaab se alag message
     const employee = await Employee.findById(lead.assignedTo);
-    await Activity.create({
-      message: `Lead ${lead.name} updated to ${type || status}`,
-      userId: employee?._id || null,
-      role: "employee",
-      leadId: lead._id,
-    });
+    if (status === "closed") {
+      // ← Closed activity
+      await Activity.create({
+        message: `You Closed a deal today - ${lead.name}`,
+        userId: employee?._id || null,
+        role: "employee",
+        leadId: lead._id,
+      });
+    } else {
+      // ← Baaki updates
+      await Activity.create({
+        message: `Lead ${lead.name} updated to ${type || status}`,
+        userId: employee?._id || null,
+        role: "employee",
+        leadId: lead._id,
+      });
+    }
 
     res.json(lead);
   } catch (err) {

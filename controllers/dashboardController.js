@@ -33,9 +33,7 @@ exports.getDashboardStats = async (req, res) => {
       status: "closed",
     });
     const conversionRate =
-      totalAssigned > 0
-        ? ((closedLeads / totalAssigned) * 100).toFixed(2)
-        : 0;
+      totalAssigned > 0 ? ((closedLeads / totalAssigned) * 100).toFixed(2) : 0;
 
     res.json({
       unassignedLeads,
@@ -80,8 +78,7 @@ exports.getGraphData = async (req, res) => {
       });
 
       // Conversion rate us din ka
-      const rate =
-        assigned > 0 ? ((closed / assigned) * 100).toFixed(2) : 0;
+      const rate = assigned > 0 ? ((closed / assigned) * 100).toFixed(2) : 0;
 
       result.push({
         date: startOfDay.toISOString().split("T")[0], // "2024-03-01"
@@ -102,9 +99,7 @@ exports.getGraphData = async (req, res) => {
 // ============================================
 exports.getRecentActivity = async (req, res) => {
   try {
-    const activities = await Activity.find()
-      .sort({ createdAt: -1 })
-      .limit(7);
+    const activities = await Activity.find().sort({ createdAt: -1 }).limit(7);
 
     res.json(activities);
   } catch (err) {
@@ -143,7 +138,7 @@ exports.getActiveEmployees = async (req, res) => {
           assignedLeads,
           closedLeads,
         };
-      })
+      }),
     );
 
     res.json(employeesWithStats);
@@ -156,7 +151,11 @@ exports.getActiveEmployees = async (req, res) => {
 exports.getEmployeeActivity = async (req, res) => {
   try {
     const { employeeId } = req.params;
-    const activities = await Activity.find({ userId: employeeId })
+    const activities = await Activity.find({
+      userId: employeeId,
+      role: "employee",
+      leadId: { $ne: null },
+    })
       .sort({ createdAt: -1 })
       .limit(7);
     res.json(activities);
