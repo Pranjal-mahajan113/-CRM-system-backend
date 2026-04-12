@@ -33,12 +33,12 @@ Jane Smith,jane@example.com,Website,2024-03-12,UK,English
 
 ### Admin Panel
 - Repo: https://github.com/Pranjal-mahajan113/admin-frontend-managemenr
-- Live: https://admin-frontend.vercel.app
+- Live:  https://admin-frontend-managemenr.vercel.app/
 
 ### Employee Panel
 - Repo: https://github.com/Pranjal-mahajan113/employee-frontend
-- Live: https://employee-frontend.vercel.app
+- Live: https://employee-frontend-henna-eight.vercel.app/
 
 ### Backend API
 - Repo: https://github.com/Pranjal-mahajan113/-CRM-system-backend
-- Live: https://backend-crm.onrender.com
+- Live: https://crm-system-backend-73h3.onrender.com
