@@ -148,7 +148,7 @@ exports.uploadCSV = async (req, res) => {
 
           if (assignedEmployee) {
             await Activity.create({
-              message: `You were assigned to new lead -${name}`,
+              message: `You were assigned to new lead -${leadData.name}`,
               userId: assignedEmployee._id,
               role: "employee",
               leadId: lead._id,

@@ -39,6 +39,11 @@ cron.schedule("0 0 * * *", () => {
   console.log("🔄 Midnight reset...");
   resetAttendance();
 });
+// temporarily check:
+// setTimeout(async () => {
+//   await resetAttendance();
+//   console.log("Manual reset done!");
+// }, 5000); // 5 seconds baad
 
 app.get("/", (req, res) => {
   res.json({ message: "CRM API Running 🚀" });
